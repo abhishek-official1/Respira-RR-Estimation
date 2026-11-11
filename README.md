@@ -65,3 +65,7 @@ python -m unittest discover -s cpu_quick_experiments -p 'test_*.py'
 ```
 
 No API keys are needed. If you deploy the dashboard publicly, use test or de-identified recordings until you have reviewed how the host handles uploaded files.
+
+## Contributing and license
+
+The [contribution guide](CONTRIBUTING.md) covers the small, data-free checks used for changes. Project code and documentation are under the [MIT License](LICENSE). The license does not grant rights to third-party ECG or PPG datasets.

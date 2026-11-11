@@ -1,6 +1,17 @@
 *
 !/.gitignore
 !/README.md
+!/LICENSE
+!/CONTRIBUTING.md
+!/SECURITY.md
+!/CHANGELOG.md
+!/llms.txt
+!/llms-full.txt
+!/.github/
+.github/*
+!.github/workflows/
+.github/workflows/*
+!.github/workflows/ci.yml
 !/requirements.txt
 !/research_notebook.ipynb
 !/cpu_quick_experiments/

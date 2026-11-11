@@ -18,6 +18,7 @@ class ExperimentTests(unittest.TestCase):
             "reference_rr_bpm": [100.0, 0.0, 100.0, 0.0],
         })
         got = causal_smooth(frame, alpha=0.5)
+        # Hand calculation: 10; (10+20)/2=15; (15+30)/2=22.5; reset after the gap to 40.
         np.testing.assert_allclose(got, [10.0, 15.0, 22.5, 40.0])
         frame["reference_rr_bpm"] = 999.0
         np.testing.assert_allclose(causal_smooth(frame, alpha=0.5), got)
@@ -30,6 +31,7 @@ class ExperimentTests(unittest.TestCase):
             "subject_id": ["a", "b", "c", "d"],
         })
         got = selective_metrics(frame, np.array([0.3, 0.1, 0.4, 0.2]), 0.5)
+        # The two lowest uncertainty scores retain errors of 2 and 6 bpm: mean 4.
         self.assertEqual(got["coverage"], 0.5)
         self.assertEqual(got["n_retained"], 2)
         self.assertEqual(got["mae"], 4.0)
